@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/tader/switchboard-plugin-todoist/compare/v1.1.0...v2.0.0) (2026-12-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* use isolated host API connections for Todoist ([#4](https://github.com/tader/switchboard-plugin-todoist/issues/4))
+
+### Features
+
+* use isolated host API connections for Todoist ([#4](https://github.com/tader/switchboard-plugin-todoist/issues/4)) ([86997f1](https://github.com/tader/switchboard-plugin-todoist/commit/86997f1beb18fd1fce085260df4af94f27f53f36))
+
 ## [1.1.0](https://github.com/tader/switchboard-plugin-todoist/compare/v1.0.0...v1.1.0) (2026-10-09)
 
 
