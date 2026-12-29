@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.0.0](https://github.com/tader/switchboard-plugin-todoist/compare/v2.0.0...v3.0.0) (2026-12-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* restore the classic plugin implementation for the pre-isolation runtime ([#6](https://github.com/tader/switchboard-plugin-todoist/issues/6))
+
+### Features
+
+* restore the classic plugin implementation for the pre-isolation runtime ([#6](https://github.com/tader/switchboard-plugin-todoist/issues/6)) ([b50eaae](https://github.com/tader/switchboard-plugin-todoist/commit/b50eaaec1c3794798cf5982f479542497a5a89b2))
+
 ## [2.0.0](https://github.com/tader/switchboard-plugin-todoist/compare/v1.1.0...v2.0.0) (2026-12-26)
 
 
