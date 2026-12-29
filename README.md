@@ -8,19 +8,15 @@ Maintained independently from [Switchboard](https://github.com/tader/switchboard
 
 Open **Plugins → Community** in Switchboard and install **Todoist**. Alternatively use **Install from GitHub** with repository `tader/switchboard-plugin-todoist` and path `plugins/todoist`. Review the dependency preview and apply it.
 
-Use Switchboard 0.26.0 or later for isolated host APIs. Review the listed destinations before approval. There are no plugin dependencies.
+Dependencies: `oauth2` (^1.0.0), `api-key` (^1.0.0). Missing external dependencies are resolved through the live community catalog; OAuth and API Keys are built into Switchboard.
 
 ## Existing installations
 
-Re-enter OAuth settings and create new connections after upgrading. Replace references to the old connections in saved calls and integrations. Revoke unused tokens at the provider.
-
-A personal API token works without an OAuth app. For OAuth, register the Switchboard callback URL with the Todoist app and save its client ID and client secret in plugin settings. Under Advanced, use data:read for read-only access. The default scopes also allow editing and deleting tasks.
-
-Switchboard sends API requests only to api.todoist.com under /api/v1. Include that prefix in relative paths. OAuth uses todoist.com without PKCE. The API reference comes from developer.todoist.com. Disconnecting removes local access. Revoke the app separately in Todoist.
+Install this repository before upgrading a Switchboard instance that bundles `todoist`. The plugin ID, service IDs, authentication methods, settings and persistent data paths are preserved. Installed plugins replace the built-in copy. Existing connections and saved calls continue to work; keep the instance data directory and encryption key.
 
 ## Development
 
-Use Node.js 24 and run `npm ci` and `npm run check`. The active entry point is `isolated.ts`. Switchboard reads the API and sign-in rules from `plugin.json`.
+Use Node.js 24 or newer. Run `npm ci` and `npm run check`. The plugin folder includes local type declarations, so development does not require a Switchboard checkout. Type imports are erased at runtime; shared helpers are provided by `ctx.require()` and the manifest declares compatible versions.
 
 Keep `plugin.json` and `package.json` versions in sync. Commit version changes before tagging a release; `gh release create` does not bump versions. Switchboard follows the branch, tag or commit selected during installation.
 

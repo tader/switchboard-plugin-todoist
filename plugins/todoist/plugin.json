@@ -3,51 +3,25 @@
   "name": "Todoist",
   "version": "2.0.0",
   "description": "Tasks and projects in Todoist.",
+  "dependencies": [
+    "oauth2",
+    "api-key"
+  ],
   "icon": "icon.svg",
-  "main": "isolated.ts",
-  "permissions": {
-    "version": 1,
-    "required": [
-      {
-        "type": "network.http",
-        "rules": [
-          {
-            "origin": "https://api.todoist.com",
-            "path": "/api/v1",
-            "methods": [
-              "GET",
-              "POST",
-              "PUT",
-              "DELETE"
-            ],
-            "hostApi": {
-              "identityPath": "/api/v1/user",
-              "absolutePaths": true,
-              "personalToken": true,
-              "reference": {
-                "url": "https://developer.todoist.com/api/v1/",
-                "format": "redoc"
-              },
-              "signIn": {
-                "authorizeUrl": "https://todoist.com/oauth/authorize",
-                "tokenUrl": "https://todoist.com/oauth/access_token",
-                "confidential": true,
-                "pkce": false,
-                "commaSeparated": true,
-                "scopes": [
-                  "data:read",
-                  "data:read_write",
-                  "data:delete"
-                ],
-                "defaults": [
-                  "data:read_write",
-                  "data:delete"
-                ]
-              }
-            }
-          }
-        ]
-      }
-    ]
+  "settings": [
+    {
+      "key": "clientId",
+      "label": "Client ID",
+      "description": "From an app in the Todoist App Management Console (developer.todoist.com/appconsole.html). Enables \"Sign in with Todoist\"."
+    },
+    {
+      "key": "clientSecret",
+      "label": "Client secret",
+      "type": "secret"
+    }
+  ],
+  "dependencyVersions": {
+    "oauth2": "^1.0.0",
+    "api-key": "^1.0.0"
   }
 }
